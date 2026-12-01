@@ -1,4 +1,4 @@
-import { APP_STORE_LIVE, apps, elsewhere, isCard, type CardApp, type PrintApp } from "./apps";
+import { apps, elsewhere, isCard, type CardApp, type PrintApp } from "./apps";
 import { escapeHtml, slug } from "./html";
 import { styles } from "./styles";
 
@@ -22,13 +22,15 @@ function appStoreBadge(app: PrintApp): string {
   if (!app.appStore) return "";
   const apple = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.960-1.040-2.040.027-3.910 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.090 1.013 1.454 2.208 3.090 3.792 3.039 1.520-.065 2.090-.987 3.935-.987 1.831 0 2.350.987 3.960.948 1.637-.026 2.676-1.480 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.220-4.857-.026-3.040 2.480-4.494 2.597-4.559-1.429-2.090-3.623-2.324-4.390-2.376-2-.156-3.675 1.090-4.610 1.090zM15.530 3.830c.843-1.012 1.400-2.427 1.245-3.830-1.207.052-2.662.805-3.532 1.818-.780.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>`;
   const ring = `<svg class="ring" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M150 7C116 1 52 2 24 12 6 19 1 34 6 50c6 19 42 27 94 27 50 0 88-7 95-27 6-17-4-33-30-41-22-7-58-8-84-5"/></svg>`;
-  const badge = APP_STORE_LIVE
-    ? `<a class="badge" href="${escapeHtml(app.appStore)}">${apple}<span><b>App Store</b></span></a>`
-    : `<span class="badge">${apple}<span><small>Coming soon to the</small><b>App Store</b></span></span>`;
+  // Each app's own status says whether its store page is up yet
+  const badge =
+    app.status === "open"
+      ? `<a class="badge" href="${escapeHtml(app.appStore)}" aria-label="${escapeHtml(app.name)} on the App Store">${apple}<span><b>App Store</b></span></a>`
+      : `<span class="badge">${apple}<span><small>Coming soon to the</small><b>App Store</b></span></span>`;
   return `<span class="badge-wrap">${badge}${ring}</span>`;
 }
 
-function featuredPrint(app: PrintApp): string {
+function featuredPrint(app: PrintApp, index: number): string {
   return `
           <div class="print hero a-${slug(app.name)} ${app.print.stuck.with}">
             <div class="hero-in">
@@ -43,14 +45,14 @@ function featuredPrint(app: PrintApp): string {
                   ${appStoreBadge(app)}
                 </div>
               </div>
-              <div class="hero-photo">${photo(app, true)}</div>
+              <div class="hero-photo">${photo(app, index < 2)}</div>
             </div>
             ${arrow}
           </div>`;
 }
 
 function print(app: PrintApp, index: number): string {
-  if (app.featured) return featuredPrint(app);
+  if (app.featured) return featuredPrint(app, index);
   return `
           <a class="print a-${slug(app.name)} ${app.print.stuck.with}" href="${escapeHtml(app.href)}">
             <div class="cap">
@@ -102,6 +104,7 @@ export const html = `<!doctype html>
   <meta property="og:description" content="${escapeHtml(DESCRIPTION)}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mikecann.app/">
+  <link rel="canonical" href="https://mikecann.app/">
   <title>${escapeHtml(TITLE)}</title>
   <link rel="icon" type="image/png" href="/assets/favicon.eca86a18.png">
   <style>${css}</style>
