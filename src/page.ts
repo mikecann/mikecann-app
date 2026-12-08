@@ -68,7 +68,7 @@ function print(app: PrintApp, index: number): string {
 
 function card(app: CardApp): string {
   // Locked cards say so. Ones anyone can open get the same arrow as the prints.
-  const corner = app.status === "private" ? `<span class="lock">${lock}Private</span>` : arrow;
+  const corner = app.status === "private" ? `<span class="lock" role="img" aria-label="Private">${lock}</span>` : arrow;
   return `
           <li class="${app.status}">
             <a class="card a-${slug(app.name)}" href="${escapeHtml(app.href)}">

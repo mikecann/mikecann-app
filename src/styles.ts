@@ -378,11 +378,10 @@ a.badge { z-index: 4; }
 .ring path { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 
 /* ---------- Personal apps: pinned index cards ---------- */
-/* Six columns so the open cards, which come first, can share the top row at half width
-   and the locked ones sit three to a row under them. */
+/* Four to a row: the open cards, which come first, fill the top row and the locked ones sit under them. */
 .cards {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 40px 36px;
   list-style: none;
   margin: 0;
@@ -404,8 +403,6 @@ a.badge { z-index: 4; }
   transform: rotate(var(--r, 0deg));
   transition: transform .45s var(--ease), box-shadow .45s var(--ease);
 }
-.cards li { grid-column: span 2; }
-.cards .personal { grid-column: span 3; }
 .cards li:nth-child(odd) .card { --r: -.8deg; }
 .cards li:nth-child(even) .card { --r: .7deg; }
 .cards li:nth-child(1) .card { --r: -1.1deg; }
@@ -436,7 +433,7 @@ a.badge { z-index: 4; }
   font-size: 13px;
   font-weight: 500;
 }
-.lock svg { width: 12px; height: 12px; }
+.lock svg { width: 13px; height: 13px; }
 /* line-height matches the ruled lines so each line of text sits on one */
 .card p { padding-top: 4px; color: var(--print-mut); font-size: 15px; line-height: 26px; min-height: 56px; }
 
@@ -529,7 +526,6 @@ footer { margin-top: 104px; padding: 0 0 72px; text-align: center; }
   .board > :nth-child(odd of .print:not(.hero)) { margin-top: 30px; }
   .hero-copy { padding: 32px 0 34px 32px; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cards li, .cards .personal { grid-column: auto; }
   .tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

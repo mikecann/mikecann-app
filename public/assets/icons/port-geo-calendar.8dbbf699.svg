@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" fill="none">
+  <defs><clipPath id="c"><rect x="3" y="12" width="28" height="19"/></clipPath>
+  <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4A34B"/><stop offset="1" stop-color="#FAD27A"/></linearGradient></defs>
+  <rect x="2" y="5" width="30" height="27" rx="2" fill="#fff" stroke="#1B1E22" stroke-width="1.8"/>
+  <g clip-path="url(#c)">
+    <rect x="3" y="12" width="28" height="19" fill="url(#s)"/>
+    <circle cx="17" cy="23" r="5.2" fill="#FFF6D8"/>
+    <rect x="3" y="23" width="28" height="9" fill="#1B4E72"/>
+    <path d="M7 26h6M19 26h8M10 28.5h4M18 28.5h5" stroke="#9CC3DE" stroke-width="1.1" stroke-linecap="round"/>
+  </g>
+  <rect x="2.9" y="5.9" width="28.2" height="6.1" fill="#1B4E72"/>
+  <line x1="2" y1="12" x2="32" y2="12" stroke="#1B1E22" stroke-width="1.5"/>
+  <rect x="2" y="5" width="30" height="27" rx="2" stroke="#1B1E22" stroke-width="1.8"/>
+  <path d="M9 2v6M17 2v6M25 2v6" stroke="#1B1E22" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
